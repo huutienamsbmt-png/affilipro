@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AffiliPro — Tiếp thị Shopee tự động</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0A0A0A;
+  --surface:#141414;
+  --surface2:#1C1C1C;
+  --border:#2A2A2A;
+  --orange:#EE4D2D;
+  --orange-dim:#c23d22;
+  --gold:#FFB800;
+  --text:#F7F3EE;
+  --text-muted:#888;
+  --text-dim:#555;
+  --green:#22c55e;
+  --radius:12px;
+  --radius-lg:20px;
+}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);color:var(--text);
+  font-family:'Inter',sans-serif;font-size:16px;line-height:1.6;
+  overflow-x:hidden;
+}
+
+/* NAV */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 5%;height:64px;
+  background:rgba(10,10,10,0.85);
+  backdrop-filter:blur(12px);
+  border-bottom:0.5px solid var(--border);
+}
+.nav-logo{
+  display:flex;align-items:center;gap:10px;
+  font-family:'Sora',sans-serif;font-weight:700;font-size:18px;color:var(--text);
+  text-decoration:none;
+}
+.logo-badge{
+  width:32px;height:32px;border-radius:8px;
+  background:var(--orange);display:flex;align-items:center;justify-content:center;
+  font-size:16px;
+}
+.nav-links{display:flex;align-items:center;gap:28px;}
+.nav-links a{color:var(--text-muted);text-decoration:none;font-size:14px;transition:color 0.2s;}
+.nav-links a:hover{color:var(--text);}
+.nav-cta{
+  padding:8px 18px;border-radius:8px;
+  background:var(--orange);color:#fff;
+  text-decoration:none;font-size:13px;font-weight:600;
+  transition:opacity 0.2s;
+}
+.nav-cta:hover{opacity:0.85;}
+
+/* HERO */
+.hero{
+  min-height:100vh;display:flex;align-items:center;justify-content:center;
+  text-align:center;padding:100px 5% 80px;
+  position:relative;overflow:hidden;
+}
+.hero-bg{
+  position:absolute;inset:0;
+  background:radial-gradient(ellipse 80% 60% at 50% 0%, rgba(238,77,45,0.12) 0%, transparent 70%);
+  pointer-events:none;
+}
+.hero-grid{
+  position:absolute;inset:0;
+  background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);
+  background-size:60px 60px;opacity:0.3;
+  mask-image:radial-gradient(ellipse 80% 60% at 50% 0%,black 0%,transparent 80%);
+  pointer-events:none;
+}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:6px;
+  background:rgba(238,77,45,0.12);border:0.5px solid rgba(238,77,45,0.3);
+  border-radius:100px;padding:5px 14px;font-size:12px;color:var(--orange);
+  font-weight:600;margin-bottom:24px;
+}
+.hero-badge span{width:6px;height:6px;border-radius:50%;background:var(--orange);animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.4;transform:scale(0.8)}}
+
+h1{
+  font-family:'Sora',sans-serif;font-size:clamp(36px,6vw,72px);
+  font-weight:800;line-height:1.08;letter-spacing:-2px;
+  margin-bottom:20px;
+}
+h1 .accent{color:var(--orange);}
+h1 .gold{color:var(--gold);}
+
+.hero-sub{
+  font-size:clamp(15px,2vw,18px);color:var(--text-muted);
+  max-width:560px;margin:0 auto 40px;line-height:1.7;
+}
+
+.hero-cta-row{
+  display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;
+}
+.btn-glow{
+  position:relative;padding:14px 32px;border-radius:100px;
+  background:var(--orange);color:#fff;
+  font-size:15px;font-weight:700;font-family:'Sora',sans-serif;
+  text-decoration:none;cursor:pointer;border:none;
+  transition:transform 0.2s,opacity 0.2s;
+  box-shadow:0 0 0 0 rgba(238,77,45,0.4);
+  animation:glow 3s ease-in-out infinite;
+}
+@keyframes glow{
+  0%,100%{box-shadow:0 0 0 0 rgba(238,77,45,0.4);}
+  50%{box-shadow:0 0 32px 8px rgba(238,77,45,0.25);}
+}
+.btn-glow:hover{transform:translateY(-2px);opacity:0.9;}
+.btn-outline{
+  padding:13px 28px;border-radius:100px;
+  border:0.5px solid var(--border);background:transparent;
+  color:var(--text);font-size:14px;font-weight:500;
+  text-decoration:none;transition:border-color 0.2s,background 0.2s;cursor:pointer;
+}
+.btn-outline:hover{border-color:var(--text-dim);background:var(--surface);}
+
+.hero-stats{
+  display:flex;align-items:center;justify-content:center;gap:40px;
+  margin-top:64px;flex-wrap:wrap;
+}
+.stat-item{text-align:center;}
+.stat-num{
+  font-family:'Sora',sans-serif;font-size:32px;font-weight:800;
+  color:var(--text);line-height:1;
+}
+.stat-num .unit{font-size:18px;color:var(--orange);}
+.stat-label{font-size:12px;color:var(--text-muted);margin-top:4px;}
+.stat-div{width:1px;height:40px;background:var(--border);}
+
+/* TICKER */
+.ticker-wrap{
+  overflow:hidden;padding:14px 0;border-top:0.5px solid var(--border);border-bottom:0.5px solid var(--border);
+  background:var(--surface);
+}
+.ticker{display:flex;gap:48px;animation:ticker 25s linear infinite;width:max-content;}
+@keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.ticker-item{
+  display:flex;align-items:center;gap:8px;
+  font-size:13px;color:var(--text-muted);white-space:nowrap;flex-shrink:0;
+}
+.ticker-item span{color:var(--green);font-weight:600;}
+
+/* SECTION COMMON */
+section{padding:80px 5%;}
+.section-eyebrow{
+  display:inline-block;font-size:11px;font-weight:700;letter-spacing:2px;
+  color:var(--orange);text-transform:uppercase;margin-bottom:12px;
+}
+.section-title{
+  font-family:'Sora',sans-serif;font-size:clamp(28px,4vw,44px);
+  font-weight:800;line-height:1.15;letter-spacing:-1px;margin-bottom:16px;
+}
+.section-sub{font-size:16px;color:var(--text-muted);max-width:540px;line-height:1.7;}
+.center{text-align:center;}
+.center .section-sub{margin:0 auto;}
+
+/* HOW IT WORKS */
+.how-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:2px;margin-top:56px;
+  border:0.5px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;
+}
+.how-card{
+  background:var(--surface);padding:32px 28px;
+  border-right:0.5px solid var(--border);
+  transition:background 0.2s;
+}
+.how-card:last-child{border-right:none;}
+.how-card:hover{background:var(--surface2);}
+.how-num{
+  font-family:'Sora',sans-serif;font-size:48px;font-weight:800;
+  color:var(--border);line-height:1;margin-bottom:20px;
+}
+.how-icon{
+  width:44px;height:44px;border-radius:10px;
+  background:rgba(238,77,45,0.1);border:0.5px solid rgba(238,77,45,0.2);
+  display:flex;align-items:center;justify-content:center;
+  font-size:22px;margin-bottom:16px;
+}
+.how-title{font-family:'Sora',sans-serif;font-size:17px;font-weight:700;margin-bottom:8px;}
+.how-desc{font-size:13px;color:var(--text-muted);line-height:1.65;}
+
+/* FEATURES */
+.features-layout{
+  display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;
+  margin-top:56px;
+}
+.features-layout.reverse{direction:rtl;}
+.features-layout.reverse>*{direction:ltr;}
+.feat-list{display:flex;flex-direction:column;gap:24px;}
+.feat-item{
+  display:flex;gap:16px;align-items:flex-start;
+  padding:20px;border-radius:var(--radius);
+  background:var(--surface);border:0.5px solid var(--border);
+  transition:border-color 0.2s;cursor:default;
+}
+.feat-item:hover{border-color:rgba(238,77,45,0.4);}
+.feat-icon{
+  width:40px;height:40px;border-radius:10px;flex-shrink:0;
+  background:rgba(238,77,45,0.1);
+  display:flex;align-items:center;justify-content:center;font-size:18px;
+}
+.feat-text h3{font-family:'Sora',sans-serif;font-size:15px;font-weight:700;margin-bottom:4px;}
+.feat-text p{font-size:13px;color:var(--text-muted);line-height:1.6;}
+.feat-visual{
+  background:var(--surface);border:0.5px solid var(--border);
+  border-radius:var(--radius-lg);overflow:hidden;min-height:380px;
+  display:flex;align-items:center;justify-content:center;
+  position:relative;
+}
+.feat-visual-inner{padding:28px;width:100%;}
+
+/* MOCK UI inside visual */
+.mock-header{
+  display:flex;align-items:center;gap:6px;margin-bottom:20px;
+}
+.mock-dot{width:10px;height:10px;border-radius:50%;}
+.mock-bar{
+  height:8px;border-radius:4px;background:var(--border);flex:1;margin-left:8px;
+}
+.mock-card{
+  background:var(--bg);border:0.5px solid var(--border);
+  border-radius:10px;padding:16px;margin-bottom:10px;
+}
+.mock-caption{
+  font-size:11px;color:var(--text-muted);line-height:1.6;margin-bottom:10px;
+}
+.mock-link{
+  display:inline-block;background:rgba(238,77,45,0.12);
+  border:0.5px solid rgba(238,77,45,0.3);border-radius:6px;
+  padding:5px 10px;font-size:10px;color:var(--orange);word-break:break-all;
+}
+.mock-tag{
+  display:inline-block;padding:2px 8px;border-radius:4px;font-size:10px;font-weight:600;
+  margin-right:4px;
+}
+.tag-green{background:rgba(34,197,94,0.15);color:var(--green);}
+.tag-orange{background:rgba(238,77,45,0.15);color:var(--orange);}
+.tag-gold{background:rgba(255,184,0,0.15);color:var(--gold);}
+.typing{
+  font-size:12px;color:var(--text-muted);
+  border-right:2px solid var(--orange);padding-right:4px;
+  animation:blink-cursor 0.8s step-end infinite;
+  white-space:nowrap;overflow:hidden;
+}
+@keyframes blink-cursor{50%{border-color:transparent}}
+.progress-bar{
+  height:4px;background:var(--border);border-radius:2px;margin:10px 0;
+  overflow:hidden;
+}
+.progress-fill{height:100%;background:var(--orange);border-radius:2px;animation:fill 2.5s ease-in-out infinite alternate;}
+@keyframes fill{from{width:20%}to{width:90%}}
+.mock-btn{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:8px 14px;border-radius:100px;
+  background:var(--orange);color:#fff;font-size:11px;font-weight:700;
+  margin-top:8px;
+}
+
+/* PRICING */
+.pricing-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:1px;
+  background:var(--border);border-radius:var(--radius-lg);overflow:hidden;
+  margin-top:56px;
+}
+.pricing-card{
+  background:var(--surface);padding:36px 28px;position:relative;
+}
+.pricing-card.featured{background:var(--surface2);}
+.featured-badge{
+  position:absolute;top:-1px;left:50%;transform:translateX(-50%);
+  background:var(--orange);color:#fff;
+  font-size:10px;font-weight:700;padding:4px 14px;border-radius:0 0 8px 8px;
+  letter-spacing:1px;
+}
+.plan-name{font-family:'Sora',sans-serif;font-size:13px;font-weight:700;color:var(--text-muted);letter-spacing:1px;text-transform:uppercase;margin-bottom:16px;}
+.plan-price{
+  font-family:'Sora',sans-serif;font-size:42px;font-weight:800;line-height:1;margin-bottom:4px;
+}
+.plan-price sup{font-size:18px;vertical-align:top;margin-top:8px;display:inline-block;color:var(--text-muted);}
+.plan-price .period{font-size:14px;color:var(--text-muted);font-weight:400;}
+.plan-desc{font-size:13px;color:var(--text-muted);margin-bottom:28px;margin-top:4px;}
+.plan-features{list-style:none;display:flex;flex-direction:column;gap:10px;margin-bottom:28px;}
+.plan-features li{font-size:13px;display:flex;align-items:flex-start;gap:8px;}
+.plan-features li::before{content:'✓';color:var(--green);font-weight:700;flex-shrink:0;}
+.plan-features li.no::before{content:'✕';color:var(--text-dim);}
+.plan-features li.no{color:var(--text-dim);}
+.btn-plan{
+  width:100%;padding:12px;border-radius:100px;text-align:center;
+  font-size:13px;font-weight:700;cursor:pointer;text-decoration:none;display:block;
+  transition:opacity 0.2s,background 0.2s;
+}
+.btn-plan-primary{background:var(--orange);color:#fff;border:none;}
+.btn-plan-primary:hover{opacity:0.85;}
+.btn-plan-outline{background:transparent;color:var(--text);border:0.5px solid var(--border);}
+.btn-plan-outline:hover{background:var(--bg);}
+
+/* TESTIMONIALS */
+.testi-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;
+  margin-top:48px;
+}
+.testi-card{
+  background:var(--surface);border:0.5px solid var(--border);
+  border-radius:var(--radius);padding:24px;
+}
+.testi-stars{color:var(--gold);font-size:14px;margin-bottom:12px;}
+.testi-text{font-size:14px;line-height:1.7;color:var(--text-muted);margin-bottom:16px;}
+.testi-author{display:flex;align-items:center;gap:10px;}
+.testi-avatar{
+  width:36px;height:36px;border-radius:50%;
+  background:var(--orange);display:flex;align-items:center;justify-content:center;
+  font-size:14px;font-weight:700;color:#fff;flex-shrink:0;
+}
+.testi-name{font-size:13px;font-weight:600;}
+.testi-role{font-size:11px;color:var(--text-dim);}
+
+/* FAQ */
+.faq-list{max-width:720px;margin:48px auto 0;display:flex;flex-direction:column;gap:2px;}
+.faq-item{background:var(--surface);border-radius:var(--radius);overflow:hidden;}
+.faq-q{
+  width:100%;padding:20px 24px;text-align:left;
+  background:transparent;border:none;color:var(--text);
+  font-size:15px;font-weight:600;cursor:pointer;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+}
+.faq-q::after{content:'+';font-size:20px;color:var(--orange);flex-shrink:0;transition:transform 0.2s;}
+.faq-item.open .faq-q::after{transform:rotate(45deg);}
+.faq-a{
+  max-height:0;overflow:hidden;transition:max-height 0.3s ease,padding 0.3s;
+  font-size:14px;color:var(--text-muted);line-height:1.7;padding:0 24px;
+}
+.faq-item.open .faq-a{max-height:200px;padding:0 24px 20px;}
+
+/* CTA SECTION */
+.cta-section{
+  margin:0 5% 80px;border-radius:var(--radius-lg);
+  background:linear-gradient(135deg,#1a0a06 0%,#180808 50%,#0a0a0a 100%);
+  border:0.5px solid rgba(238,77,45,0.25);
+  padding:72px 5%;text-align:center;position:relative;overflow:hidden;
+}
+.cta-section::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 60% 80% at 50% 0%,rgba(238,77,45,0.15),transparent 70%);
+  pointer-events:none;
+}
+.cta-section h2{
+  font-family:'Sora',sans-serif;font-size:clamp(28px,5vw,52px);
+  font-weight:800;letter-spacing:-1.5px;margin-bottom:16px;
+}
+.cta-section p{font-size:16px;color:var(--text-muted);margin-bottom:36px;max-width:480px;margin-left:auto;margin-right:auto;}
+
+/* FOOTER */
+footer{
+  border-top:0.5px solid var(--border);padding:40px 5%;
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;
+}
+.footer-logo{font-family:'Sora',sans-serif;font-weight:700;font-size:15px;color:var(--text-muted);}
+.footer-links{display:flex;gap:24px;}
+.footer-links a{color:var(--text-dim);text-decoration:none;font-size:13px;transition:color 0.2s;}
+.footer-links a:hover{color:var(--text-muted);}
+.footer-copy{font-size:12px;color:var(--text-dim);}
+
+/* DIVIDER */
+.divider{width:100%;height:0.5px;background:var(--border);}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  nav{padding:0 4%;}
+  .nav-links{display:none;}
+  .features-layout{grid-template-columns:1fr;}
+  .features-layout.reverse{direction:ltr;}
+  .pricing-grid{grid-template-columns:1fr;}
+  .how-grid{grid-template-columns:1fr 1fr;}
+  .hero-stats{gap:24px;}
+  .stat-div{display:none;}
+  footer{flex-direction:column;text-align:center;}
+  .cta-section{margin:0 4% 60px;}
+}
+@media(max-width:500px){
+  .how-grid{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">
+    <div class="logo-badge">🛒</div>
+    AffiliPro
+  </a>
+  <div class="nav-links">
+    <a href="#how">Cách dùng</a>
+    <a href="#features">Tính năng</a>
+    <a href="#pricing">Bảng giá</a>
+    <a href="#faq">FAQ</a>
+  </div>
+  <a class="nav-cta" href="#pricing">Dùng miễn phí</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div style="position:relative;z-index:1;max-width:800px;margin:0 auto;">
+    <div class="hero-badge">
+      <span></span>
+      Hoạt động 24/7 — không cần bật máy tính
+    </div>
+    <h1>
+      Tiếp thị Shopee<br>
+      <span class="accent">tự động hoàn toàn</span><br>
+      chỉ <span class="gold">1 nút bấm</span>
+    </h1>
+    <p class="hero-sub">
+      AI tự viết caption, tạo link affiliate, thiết kế thumbnail và đăng lên Facebook — trong vòng 10 giây. Không cần kỹ thuật, không cần kinh nghiệm.
+    </p>
+    <div class="hero-cta-row">
+      <a class="btn-glow" href="#pricing">Bắt đầu miễn phí →</a>
+      <a class="btn-outline" href="#how">Xem demo</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-num"><span id="cnt-users">2.4</span><span class="unit">k+</span></div>
+        <div class="stat-label">affiliate đang dùng</div>
+      </div>
+      <div class="stat-div"></div>
+      <div class="stat-item">
+        <div class="stat-num"><span id="cnt-posts">18</span><span class="unit">k+</span></div>
+        <div class="stat-label">bài đã đăng tự động</div>
+      </div>
+      <div class="stat-div"></div>
+      <div class="stat-item">
+        <div class="stat-num"><span id="cnt-earn">380</span><span class="unit">tr</span></div>
+        <div class="stat-label">hoa hồng đã kiếm được</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker">
+    <div class="ticker-item">📦 Nguyễn Minh T. vừa đăng sản phẩm <span>+342.000đ</span></div>
+    <div class="ticker-item">🔥 Deal Flash Sale tự động xử lý lúc 12:00</div>
+    <div class="ticker-item">✅ Trần Thị H. vừa tạo <span>28 link</span> trong 1 phút</div>
+    <div class="ticker-item">💰 Hoa hồng hôm nay <span>+5.2 triệu đồng</span> từ 3 tài khoản</div>
+    <div class="ticker-item">🚀 AI vừa tạo caption đạt <span>94% tương tác</span></div>
+    <div class="ticker-item">📱 Lê Văn Q. đăng <span>12 bài</span> lúc 6 giờ sáng</div>
+    <!-- repeat -->
+    <div class="ticker-item">📦 Nguyễn Minh T. vừa đăng sản phẩm <span>+342.000đ</span></div>
+    <div class="ticker-item">🔥 Deal Flash Sale tự động xử lý lúc 12:00</div>
+    <div class="ticker-item">✅ Trần Thị H. vừa tạo <span>28 link</span> trong 1 phút</div>
+    <div class="ticker-item">💰 Hoa hồng hôm nay <span>+5.2 triệu đồng</span> từ 3 tài khoản</div>
+    <div class="ticker-item">🚀 AI vừa tạo caption đạt <span>94% tương tác</span></div>
+    <div class="ticker-item">📱 Lê Văn Q. đăng <span>12 bài</span> lúc 6 giờ sáng</div>
+  </div>
+</div>
+
+<!-- HOW IT WORKS -->
+<section id="how">
+  <div style="max-width:1100px;margin:0 auto;">
+    <div class="center">
+      <div class="section-eyebrow">Cách hoạt động</div>
+      <h2 class="section-title">4 bước, 10 giây, xong việc</h2>
+      <p class="section-sub">Từ URL sản phẩm Shopee đến bài đăng Facebook hoàn chỉnh — AI lo tất cả.</p>
+    </div>
+    <div class="how-grid">
+      <div class="how-card">
+        <div class="how-num">01</div>
+        <div class="how-icon">🔗</div>
+        <div class="how-title">Dán link sản phẩm</div>
+        <p class="how-desc">Copy bất kỳ URL sản phẩm Shopee nào và dán vào AffiliPro. Hỗ trợ tất cả danh mục.</p>
+      </div>
+      <div class="how-card">
+        <div class="how-num">02</div>
+        <div class="how-icon">🤖</div>
+        <div class="how-title">AI viết nội dung</div>
+        <p class="how-desc">Claude AI phân tích sản phẩm và viết caption hấp dẫn, đúng trend, bằng tiếng Việt tự nhiên.</p>
+      </div>
+      <div class="how-card">
+        <div class="how-num">03</div>
+        <div class="how-icon">🎨</div>
+        <div class="how-title">Tạo ảnh đẹp</div>
+        <p class="how-desc">Tự động thiết kế thumbnail thu hút với màu sắc theo danh mục sản phẩm, không cần Canva.</p>
+      </div>
+      <div class="how-card">
+        <div class="how-num">04</div>
+        <div class="how-icon">📱</div>
+        <div class="how-title">Đăng lên Facebook</div>
+        <p class="how-desc">Bài đăng kèm link affiliate được gửi thẳng lên Facebook Page của bạn qua Graph API.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- FEATURES -->
+<section id="features">
+  <div style="max-width:1100px;margin:0 auto;">
+    <div class="center">
+      <div class="section-eyebrow">Tính năng</div>
+      <h2 class="section-title">Mọi thứ bạn cần<br>để scale affiliate</h2>
+    </div>
+
+    <!-- Feature block 1 -->
+    <div class="features-layout">
+      <div class="feat-list">
+        <div class="feat-item">
+          <div class="feat-icon">✍️</div>
+          <div class="feat-text">
+            <h3>AI viết caption như người thật</h3>
+            <p>Hook mạnh, lợi ích rõ ràng, urgency tự nhiên. Điều chỉnh giọng văn theo phong cách bạn chọn.</p>
+          </div>
+        </div>
+        <div class="feat-item">
+          <div class="feat-icon">🏷️</div>
+          <div class="feat-text">
+            <h3>Gắn link affiliate chuẩn format Shopee</h3>
+            <p>Tự động encode URL, thêm Affiliate ID và Sub ID để theo dõi từng chiến dịch chính xác.</p>
+          </div>
+        </div>
+        <div class="feat-item">
+          <div class="feat-icon">⚡</div>
+          <div class="feat-text">
+            <h3>Xử lý 50+ link cùng một lúc</h3>
+            <p>Bulk generator giúp bạn tạo hàng chục link affiliate chỉ trong vài giây. Copy tất cả 1 click.</p>
+          </div>
+        </div>
+      </div>
+      <div class="feat-visual">
+        <div class="feat-visual-inner">
+          <div class="mock-header">
+            <div class="mock-dot" style="background:#ff5f57"></div>
+            <div class="mock-dot" style="background:#ffbd2e"></div>
+            <div class="mock-dot" style="background:#28c840"></div>
+            <div class="mock-bar"></div>
+          </div>
+          <div class="mock-card">
+            <div style="font-size:10px;color:var(--text-dim);margin-bottom:6px;">AI đang viết caption...</div>
+            <div class="progress-bar"><div class="progress-fill"></div></div>
+            <div class="mock-caption" id="typing-caption">Bạn có biết kem chống nắng này đang được hơn 50.000 người dùng yêu thích không? 🌞 SPF50+ bảo vệ tối đa, thấm nhanh không bết dính...</div>
+            <div>
+              <span class="mock-tag tag-green">✓ Hook mạnh</span>
+              <span class="mock-tag tag-orange">✓ CTA rõ</span>
+              <span class="mock-tag tag-gold">✓ Hashtag</span>
+            </div>
+          </div>
+          <div class="mock-card" style="margin-top:6px;">
+            <div style="font-size:10px;color:var(--text-dim);margin-bottom:4px;">Link affiliate đã tạo</div>
+            <div class="mock-link">https://s.shopee.vn/an_redir?origin_link=https%3A%2F%2Fshopee.vn%2F...&affiliate_id=14382</div>
+            <div class="mock-btn">📋 Đã copy!</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Feature block 2 -->
+    <div class="features-layout reverse" style="margin-top:48px;">
+      <div class="feat-list">
+        <div class="feat-item">
+          <div class="feat-icon">📅</div>
+          <div class="feat-text">
+            <h3>Lên lịch đăng tự động</h3>
+            <p>Cài 3 khung giờ vàng mỗi ngày. Hệ thống tự đăng bài kể cả khi bạn đang ngủ hay đi chơi.</p>
+          </div>
+        </div>
+        <div class="feat-item">
+          <div class="feat-icon">🖼️</div>
+          <div class="feat-text">
+            <h3>Thumbnail đẹp tự động</h3>
+            <p>Canvas AI tạo ảnh bìa theo màu sắc danh mục, có logo, CTA và branding nhất quán.</p>
+          </div>
+        </div>
+        <div class="feat-item">
+          <div class="feat-icon">📊</div>
+          <div class="feat-text">
+            <h3>Theo dõi hiệu quả</h3>
+            <p>Sub ID tùy chỉnh cho từng chiến dịch. Biết chính xác bài đăng nào đang mang về hoa hồng.</p>
+          </div>
+        </div>
+      </div>
+      <div class="feat-visual">
+        <div class="feat-visual-inner">
+          <div style="font-size:11px;color:var(--text-dim);margin-bottom:12px;">Lịch đăng hôm nay</div>
+          <div id="schedule-list">
+            <div class="mock-card" style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+              <div style="width:8px;height:8px;border-radius:50%;background:var(--green);flex-shrink:0;"></div>
+              <div style="flex:1;font-size:12px;">08:00 — Kem chống nắng SPF50 <span class="mock-tag tag-green">✓ Đã đăng</span></div>
+            </div>
+            <div class="mock-card" style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+              <div style="width:8px;height:8px;border-radius:50%;background:var(--orange);flex-shrink:0;animation:pulse 1.5s infinite;"></div>
+              <div style="flex:1;font-size:12px;">12:00 — Serum vitamin C sale 50% <span class="mock-tag tag-orange">Đang đăng</span></div>
+            </div>
+            <div class="mock-card" style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+              <div style="width:8px;height:8px;border-radius:50%;background:var(--border);flex-shrink:0;"></div>
+              <div style="flex:1;font-size:12px;color:var(--text-muted);">20:00 — Áo thun form rộng Hot Pick <span class="mock-tag" style="background:var(--surface2);color:var(--text-dim);">Chờ</span></div>
+            </div>
+          </div>
+          <div style="margin-top:16px;padding-top:16px;border-top:0.5px solid var(--border);font-size:11px;color:var(--text-dim);">
+            Tổng hôm nay: <span style="color:var(--green);font-weight:600;">3 bài · +1.240.000đ hoa hồng dự kiến</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PRICING -->
+<section id="pricing">
+  <div style="max-width:900px;margin:0 auto;">
+    <div class="center">
+      <div class="section-eyebrow">Bảng giá</div>
+      <h2 class="section-title">Bắt đầu miễn phí,<br>scale khi cần</h2>
+      <p class="section-sub">Không cần thẻ tín dụng. Nâng cấp bất cứ lúc nào.</p>
+    </div>
+    <div class="pricing-grid">
+      <div class="pricing-card">
+        <div class="plan-name">Starter</div>
+        <div class="plan-price"><sup>₫</sup>0<span class="period">/tháng</span></div>
+        <p class="plan-desc">Thử nghiệm và làm quen</p>
+        <ul class="plan-features">
+          <li>10 bài đăng / tháng</li>
+          <li>AI viết caption cơ bản</li>
+          <li>Tạo link affiliate</li>
+          <li>1 Facebook Page</li>
+          <li class="no">Lên lịch tự động</li>
+          <li class="no">Bulk link generator</li>
+          <li class="no">Thumbnail AI</li>
+        </ul>
+        <a href="#" class="btn-plan btn-plan-outline">Dùng miễn phí</a>
+      </div>
+      <div class="pricing-card featured">
+        <div class="featured-badge">PHỔ BIẾN NHẤT</div>
+        <div class="plan-name">Pro</div>
+        <div class="plan-price"><sup>₫</sup>299k<span class="period">/tháng</span></div>
+        <p class="plan-desc">Cho affiliate nghiêm túc</p>
+        <ul class="plan-features">
+          <li>Không giới hạn bài đăng</li>
+          <li>AI viết caption nâng cao</li>
+          <li>Tạo link affiliate + Sub ID</li>
+          <li>3 Facebook Page</li>
+          <li>Lên lịch 3 khung giờ/ngày</li>
+          <li>Bulk link generator (100 link)</li>
+          <li>Thumbnail AI tùy chỉnh</li>
+        </ul>
+        <a href="#" class="btn-plan btn-plan-primary">Bắt đầu 7 ngày free</a>
+      </div>
+      <div class="pricing-card">
+        <div class="plan-name">Agency</div>
+        <div class="plan-price"><sup>₫</sup>799k<span class="period">/tháng</span></div>
+        <p class="plan-desc">Quản lý nhiều tài khoản</p>
+        <ul class="plan-features">
+          <li>Không giới hạn bài đăng</li>
+          <li>AI viết caption Premium</li>
+          <li>Unlimited link + Sub ID</li>
+          <li>10 Facebook Page</li>
+          <li>Lên lịch không giới hạn</li>
+          <li>Bulk link (không giới hạn)</li>
+          <li>Thumbnail AI + custom brand</li>
+        </ul>
+        <a href="#" class="btn-plan btn-plan-outline">Liên hệ tư vấn</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- TESTIMONIALS -->
+<section>
+  <div style="max-width:1000px;margin:0 auto;">
+    <div class="center">
+      <div class="section-eyebrow">Phản hồi</div>
+      <h2 class="section-title">Người dùng nói gì</h2>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"Trước mình mất 2 tiếng mỗi ngày để viết nội dung và đăng bài. Giờ với AffiliPro chỉ cần 5 phút. Thu nhập affiliate tháng này tăng gấp đôi."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">TH</div>
+          <div>
+            <div class="testi-name">Trần Thị Hà</div>
+            <div class="testi-role">Affiliate Shopee · Hà Nội</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"Tool ngon nhất mình từng dùng cho Shopee affiliate. Caption AI viết tự nhiên như người thật, không bị Facebook hạn chế reach."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">MQ</div>
+          <div>
+            <div class="testi-name">Minh Quân</div>
+            <div class="testi-role">KOC Shopee · TP.HCM</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"Mình đang quản lý 5 page Facebook cho các nhãn hàng khác nhau. AffiliPro giúp mình auto hóa hoàn toàn, tiết kiệm 40 tiếng mỗi tháng."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">LN</div>
+          <div>
+            <div class="testi-name">Linh Nguyễn</div>
+            <div class="testi-role">Agency Owner · Đà Nẵng</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- FAQ -->
+<section id="faq">
+  <div style="max-width:720px;margin:0 auto;">
+    <div class="center">
+      <div class="section-eyebrow">Hỏi đáp</div>
+      <h2 class="section-title">Câu hỏi thường gặp</h2>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">AffiliPro có cần kỹ thuật để dùng không?</button>
+        <div class="faq-a">Hoàn toàn không. Bạn chỉ cần dán link Shopee, điền Affiliate ID và bấm nút. Giao diện thiết kế để bất kỳ ai cũng dùng được trong vòng 5 phút.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">Tôi lấy Affiliate ID Shopee ở đâu?</button>
+        <div class="faq-a">Đăng ký tài khoản affiliate tại affiliate.shopee.vn. Sau khi được duyệt, vào phần Tài khoản → Thông tin cơ bản để lấy Affiliate ID. Quá trình duyệt thường mất 1-3 ngày làm việc.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">Facebook có phát hiện và khoá tài khoản không?</button>
+        <div class="faq-a">AffiliPro dùng Facebook Graph API chính thức, giống như các công cụ quản lý mạng xã hội khác. Caption AI viết tự nhiên, không spam, không vi phạm chính sách. Chúng tôi khuyên nên đăng tối đa 3-5 bài/ngày/page.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">Tôi có thể quản lý nhiều trang Facebook không?</button>
+        <div class="faq-a">Gói Pro hỗ trợ 3 trang, gói Agency hỗ trợ 10 trang. Mỗi trang có thể có lịch đăng, nội dung và sản phẩm riêng biệt.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">Dữ liệu của tôi có được bảo mật không?</button>
+        <div class="faq-a">Token Facebook và Affiliate ID được lưu cục bộ trong trình duyệt của bạn, không gửi lên server của chúng tôi. Bạn có toàn quyền kiểm soát dữ liệu của mình.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA SECTION -->
+<div class="cta-section">
+  <div style="position:relative;z-index:1;">
+    <div class="section-eyebrow" style="margin-bottom:16px;">Bắt đầu ngay hôm nay</div>
+    <h2>Kiếm hoa hồng Shopee<br>kể cả khi bạn đang ngủ</h2>
+    <p>Tham gia cùng 2.400+ affiliate đang dùng AffiliPro để tự động hóa thu nhập của họ.</p>
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+      <a class="btn-glow" href="#pricing">Bắt đầu 7 ngày miễn phí →</a>
+      <a class="btn-outline" href="#how">Xem cách hoạt động</a>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">AffiliPro 🛒</div>
+  <div class="footer-links">
+    <a href="#">Hướng dẫn</a>
+    <a href="#">Blog</a>
+    <a href="#">Liên hệ</a>
+    <a href="#">Điều khoản</a>
+  </div>
+  <div class="footer-copy">© 2025 AffiliPro. Made with ❤️ in Vietnam.</div>
+</footer>
+
+<script>
+function toggleFaq(btn) {
+  const item = btn.parentElement;
+  const isOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+  if (!isOpen) item.classList.add('open');
+}
+
+// Animated counters
+function animateCount(el, target, suffix, decimals) {
+  let start = 0;
+  const step = target / 60;
+  const timer = setInterval(() => {
+    start += step;
+    if (start >= target) { start = target; clearInterval(timer); }
+    el.textContent = decimals ? start.toFixed(1) : Math.floor(start);
+  }, 20);
+}
+
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      animateCount(document.getElementById('cnt-users'), 2.4, 'k+', true);
+      animateCount(document.getElementById('cnt-posts'), 18, 'k+', false);
+      animateCount(document.getElementById('cnt-earn'), 380, 'tr', false);
+      obs.disconnect();
+    }
+  });
+}, { threshold: 0.3 });
+obs.observe(document.querySelector('.hero-stats'));
+
+// Scroll reveal
+const reveals = document.querySelectorAll('.how-card,.feat-item,.testi-card,.pricing-card');
+const revealObs = new IntersectionObserver(entries => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      setTimeout(() => e.target.style.opacity = '1', i * 60);
+      revealObs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.1 });
+reveals.forEach(el => { el.style.opacity = '0'; el.style.transition = 'opacity 0.5s'; revealObs.observe(el); });
+</script>
+</body>
+</html>
